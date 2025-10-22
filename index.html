@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiaBites - Smart Nutrition & Diabetes Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" fill="#4CAF50" opacity="0.2"/>
+                        <path d="M16 8C11.6 8 8 11.6 8 16C8 20.4 11.6 24 16 24C20.4 24 24 20.4 24 16C24 11.6 20.4 8 16 8ZM16 22C12.7 22 10 19.3 10 16C10 12.7 12.7 10 16 10C19.3 10 22 12.7 22 16C22 19.3 19.3 22 16 22Z" fill="#4CAF50"/>
+                        <circle cx="16" cy="16" r="3" fill="#4CAF50"/>
+                    </svg>
+                    <h1>DiaBites</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" id="notificationsBtn" title="Notifications">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                    </button>
+                    <button class="btn-premium" id="upgradeBtn">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M8 1l2.5 5 5.5.5-4 4 1 5.5L8 13l-5 3 1-5.5-4-4 5.5-.5z"/>
+                        </svg>
+                        Upgrade to Premium
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Navigation Tabs -->
+            <nav class="tabs">
+                <button class="tab active" data-tab="dashboard">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                    </svg>
+                    Dashboard
+                </button>
+                <button class="tab" data-tab="meals">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z"/>
+                        <path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z"/>
+                        <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z"/>
+                    </svg>
+                    Meals
+                </button>
+                <button class="tab" data-tab="track">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+                    </svg>
+                    Track Glucose
+                </button>
+                <button class="tab" data-tab="profile">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                    </svg>
+                    Profile
+                </button>
+            </nav>
+
+            <!-- Tab Contents -->
+            <div class="tab-content">
+                <!-- Dashboard Tab -->
+                <div class="tab-panel active" id="dashboard">
+                    <div class="welcome-banner">
+                        <h2>Welcome back, <span id="userName">User</span>! 👋</h2>
+                        <p>Here's your health summary for today</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon glucose">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Avg Glucose</h3>
+                                <p class="stat-value" id="avgGlucose">--</p>
+                                <span class="stat-label">mg/dL (7 days)</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon streak">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Meal Streak</h3>
+                                <p class="stat-value" id="mealStreak">0</p>
+                                <span class="stat-label">days logging meals</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon points">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Reward Points</h3>
+                                <p class="stat-value" id="rewardPoints">0</p>
+                                <span class="stat-label">total points earned</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon carbs">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Today's Carbs</h3>
+                                <p class="stat-value" id="todayCarbs">0g</p>
+                                <span class="stat-label">of <span id="carbGoal">0g</span> goal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Today's Meals</h3>
+                                <button class="btn-text" id="addQuickMeal">+ Add Meal</button>
+                            </div>
+                            <div class="meal-summary" id="todayMealsList">
+                                <div class="empty-state">
+                                    <p>No meals logged yet today</p>
+                                    <p class="empty-subtitle">Start tracking your nutrition</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Recent Glucose Readings</h3>
+                                <button class="btn-text" id="addQuickGlucose">+ Add Reading</button>
+                            </div>
+                            <div class="glucose-list" id="recentGlucoseList">
+                                <div class="empty-state">
+                                    <p>No glucose readings yet</p>
+                                    <p class="empty-subtitle">Track your levels to see trends</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meals Tab -->
+                <div class="tab-panel" id="meals">
+                    <div class="page-header">
+                        <h2>Meal Planning</h2>
+                        <button class="btn-primary" id="createMealBtn">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2z"/>
+                            </svg>
+                            Create Custom Meal
+                        </button>
+                    </div>
+
+                    <div class="meals-container">
+                        <div class="search-section">
+                            <div class="search-box">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="9" cy="9" r="7"/>
+                                    <path d="M14 14l5 5"/>
+                                </svg>
+                                <input type="text" id="foodSearch" placeholder="Search foods (e.g., 'apple', 'brown rice', 'chicken')">
+                            </div>
+                            <div class="filter-pills">
+                                <button class="pill active" data-filter="all">All Foods</button>
+                                <button class="pill" data-filter="low-gi">Low GI</button>
+                                <button class="pill" data-filter="medium-gi">Medium GI</button>
+                                <button class="pill" data-filter="high-gi">High GI</button>
+                            </div>
+                        </div>
+
+                        <div class="food-database" id="foodDatabase">
+                            <!-- Food items will be populated here -->
+                        </div>
+
+                        <div class="saved-meals">
+                            <h3>Your Saved Meals</h3>
+                            <div id="savedMealsList" class="meals-grid">
+                                <div class="empty-state">
+                                    <p>No saved meals yet</p>
+                                    <p class="empty-subtitle">Create your first custom meal to see it here</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track Glucose Tab -->
+                <div class="tab-panel" id="track">
+                    <div class="page-header">
+                        <h2>Glucose Tracking</h2>
+                        <button class="btn-primary" id="addGlucoseBtn">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2z"/>
+                            </svg>
+                            Add Reading
+                        </button>
+                    </div>
+
+                    <div class="tracking-container">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h3>7-Day Glucose Trend</h3>
+                                <div class="chart-legend">
+                                    <span class="legend-item"><span class="dot target"></span>Target Range (80-130)</span>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="glucoseChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>All Readings</h3>
+                                <select id="readingsFilter" class="select-input">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="14">Last 14 days</option>
+                                    <option value="30">Last 30 days</option>
+                                    <option value="all">All time</option>
+                                </select>
+                            </div>
+                            <div class="readings-list" id="allReadingsList">
+                                <div class="empty-state">
+                                    <p>No glucose readings yet</p>
+                                    <p class="empty-subtitle">Start tracking to see your trends</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div class="tab-panel" id="profile">
+                    <div class="page-header">
+                        <h2>Profile & Settings</h2>
+                    </div>
+
+                    <div class="profile-container">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Personal Information</h3>
+                            </div>
+                            <form id="profileForm" class="profile-form">
+                                <div class="form-group">
+                                    <label for="profileName">Name</label>
+                                    <input type="text" id="profileName" class="form-input" placeholder="Your name" required>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profileAge">Age</label>
+                                        <input type="number" id="profileAge" class="form-input" placeholder="25" min="1" max="120" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profileGender">Gender</label>
+                                        <select id="profileGender" class="form-input" required>
+                                            <option value="">Select</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profileWeight">Weight (kg)</label>
+                                        <input type="number" id="profileWeight" class="form-input" placeholder="70" step="0.1" min="1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profileHeight">Height (cm)</label>
+                                        <input type="number" id="profileHeight" class="form-input" placeholder="170" min="1" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="profileActivity">Activity Level</label>
+                                    <select id="profileActivity" class="form-input" required>
+                                        <option value="">Select activity level</option>
+                                        <option value="sedentary">Sedentary (little or no exercise)</option>
+                                        <option value="light">Lightly active (1-3 days/week)</option>
+                                        <option value="moderate">Moderately active (3-5 days/week)</option>
+                                        <option value="active">Very active (6-7 days/week)</option>
+                                        <option value="extra">Extra active (physical job + exercise)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="diabetesType">Diabetes Type</label>
+                                    <select id="diabetesType" class="form-input">
+                                        <option value="">Not applicable</option>
+                                        <option value="type1">Type 1 Diabetes</option>
+                                        <option value="type2">Type 2 Diabetes</option>
+                                        <option value="prediabetes">Prediabetes</option>
+                                        <option value="gestational">Gestational Diabetes</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="dietGoal">Dietary Goal</label>
+                                    <select id="dietGoal" class="form-input" required>
+                                        <option value="">Select goal</option>
+                                        <option value="maintain">Maintain weight</option>
+                                        <option value="lose">Lose weight</option>
+                                        <option value="gain">Gain weight</option>
+                                        <option value="glucose">Blood glucose control</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn-primary btn-full">Save Profile</button>
+                            </form>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Daily Recommendations</h3>
+                            </div>
+                            <div class="recommendations" id="recommendations">
+                                <div class="rec-item">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                    <div>
+                                        <h4>Daily Calories</h4>
+                                        <p class="rec-value" id="recCalories">Complete your profile</p>
+                                    </div>
+                                </div>
+                                <div class="rec-item">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/>
+                                    </svg>
+                                    <div>
+                                        <h4>Daily Carbs</h4>
+                                        <p class="rec-value" id="recCarbs">Complete your profile</p>
+                                    </div>
+                                </div>
+                                <div class="rec-item">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                                    </svg>
+                                    <div>
+                                        <h4>BMI</h4>
+                                        <p class="rec-value" id="recBMI">Complete your profile</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card premium-features">
+                            <div class="premium-badge">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                Premium Features
+                            </div>
+                            <ul class="premium-list">
+                                <li>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                    </svg>
+                                    Advanced Analytics & Reports
+                                </li>
+                                <li>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                    </svg>
+                                    Family Sharing (up to 5 members)
+                                </li>
+                                <li>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                    </svg>
+                                    Direct Nutritionist Support
+                                </li>
+                                <li>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                    </svg>
+                                    Meal Plan Export & Print
+                                </li>
+                                <li>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                    </svg>
+                                    AI-Powered Meal Suggestions
+                                </li>
+                                <li>
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                    </svg>
+                                    Priority Customer Support
+                                </li>
+                            </ul>
+                            <button class="btn-primary btn-full" id="upgradePremiumBtn">Upgrade Now - $9.99/month</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Meal Modal -->
+    <div class="modal" id="createMealModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Create Custom Meal</h2>
+                <button class="modal-close" id="closeMealModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="meal-builder">
+                    <div class="meal-builder-left">
+                        <div class="form-group">
+                            <label for="mealName">Meal Name</label>
+                            <input type="text" id="mealName" class="form-input" placeholder="e.g., Breakfast Bowl">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Search and Add Foods</label>
+                            <div class="search-box">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="9" cy="9" r="7"/>
+                                    <path d="M14 14l5 5"/>
+                                </svg>
+                                <input type="text" id="mealFoodSearch" placeholder="Search foods to add...">
+                            </div>
+                        </div>
+
+                        <div class="food-search-results" id="mealFoodResults"></div>
+                    </div>
+
+                    <div class="meal-builder-right">
+                        <h3>Selected Foods</h3>
+                        <div class="selected-foods" id="selectedFoods">
+                            <div class="empty-state-small">
+                                <p>No foods added yet</p>
+                                <p>Search and click foods to add them</p>
+                            </div>
+                        </div>
+
+                        <div class="meal-totals">
+                            <h4>Nutritional Totals</h4>
+                            <div class="totals-grid">
+                                <div class="total-item">
+                                    <span>Calories</span>
+                                    <strong id="totalCalories">0</strong>
+                                </div>
+                                <div class="total-item">
+                                    <span>Carbs</span>
+                                    <strong id="totalCarbs">0g</strong>
+                                </div>
+                                <div class="total-item">
+                                    <span>Protein</span>
+                                    <strong id="totalProtein">0g</strong>
+                                </div>
+                                <div class="total-item">
+                                    <span>Fat</span>
+                                    <strong id="totalFat">0g</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary btn-full" id="saveMealBtn">Save Meal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Glucose Modal -->
+    <div class="modal" id="addGlucoseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Glucose Reading</h2>
+                <button class="modal-close" id="closeGlucoseModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="glucoseForm">
+                    <div class="form-group">
+                        <label for="glucoseValue">Glucose Level (mg/dL)</label>
+                        <input type="number" id="glucoseValue" class="form-input" placeholder="120" min="20" max="600" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="glucoseTime">Time</label>
+                        <select id="glucoseTime" class="form-input" required>
+                            <option value="fasting">Fasting</option>
+                            <option value="before-breakfast">Before Breakfast</option>
+                            <option value="after-breakfast">After Breakfast</option>
+                            <option value="before-lunch">Before Lunch</option>
+                            <option value="after-lunch">After Lunch</option>
+                            <option value="before-dinner">Before Dinner</option>
+                            <option value="after-dinner">After Dinner</option>
+                            <option value="bedtime">Bedtime</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="glucoseNotes">Notes (optional)</label>
+                        <textarea id="glucoseNotes" class="form-input" rows="3" placeholder="Any relevant notes..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full">Add Reading</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Upgrade Modal -->
+    <div class="modal" id="premiumModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upgrade to Premium</h2>
+                <button class="modal-close" id="closePremiumModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="premium-pricing">
+                    <div class="price-tag">
+                        <span class="currency">$</span>
+                        <span class="amount">9.99</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <p class="price-subtitle">Cancel anytime. No commitments.</p>
+                </div>
+
+                <div class="premium-features-list">
+                    <div class="feature-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" fill="#4CAF50" opacity="0.2"/>
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#4CAF50"/>
+                        </svg>
+                        <div>
+                            <h4>Advanced Analytics</h4>
+                            <p>Detailed reports, trends, and insights</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" fill="#4CAF50" opacity="0.2"/>
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#4CAF50"/>
+                        </svg>
+                        <div>
+                            <h4>Family Sharing</h4>
+                            <p>Share with up to 5 family members</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10" fill="#4CAF50" opacity="0.2"/>
+                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#4CAF50"/>
+                        </svg>
+                        <div>
+                            <h4>Nutritionist Support</h4>
+                            <p>Direct chat with certified professionals</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary btn-full btn-large">Start Premium Trial</button>
+                <p class="trial-info">7-day free trial, then $9.99/month</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
