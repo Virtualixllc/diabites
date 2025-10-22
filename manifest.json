@@ -1,0 +1,38 @@
+{
+  "name": "DiaBites - Teen Diabetes Meal Planner",
+  "short_name": "DiaBites",
+  "description": "Smart nutrition and diabetes management platform for teenagers",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#4CAF50",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg width='192' height='192' viewBox='0 0 192 192' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='96' cy='96' r='84' fill='%234CAF50' opacity='0.2'/%3E%3Cpath d='M96 48C69.6 48 48 69.6 48 96C48 122.4 69.6 144 96 144C122.4 144 144 122.4 144 96C144 69.6 122.4 48 96 48ZM96 132C76.2 132 60 115.8 60 96C60 76.2 76.2 60 96 60C115.8 60 132 76.2 132 96C132 115.8 115.8 132 96 132Z' fill='%234CAF50'/%3E%3Ccircle cx='96' cy='96' r='18' fill='%234CAF50'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg width='512' height='512' viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='256' cy='256' r='224' fill='%234CAF50' opacity='0.2'/%3E%3Cpath d='M256 128C185.6 128 128 185.6 128 256C128 326.4 185.6 384 256 384C326.4 384 384 326.4 384 256C384 185.6 326.4 128 256 128ZM256 352C203.2 352 160 308.8 160 256C160 203.2 203.2 160 256 160C308.8 160 352 203.2 352 256C352 308.8 308.8 352 256 352Z' fill='%234CAF50'/%3E%3Ccircle cx='256' cy='256' r='48' fill='%234CAF50'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["health", "lifestyle", "medical"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Add Meal",
+      "short_name": "Meal",
+      "description": "Log a new meal",
+      "url": "/?action=add-meal"
+    },
+    {
+      "name": "Log Glucose",
+      "short_name": "Glucose",
+      "description": "Record glucose reading",
+      "url": "/?action=add-glucose"
+    }
+  ]
+}
